@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <title>Layanan Kami - ZKM Servis</title>
+    <link rel="icon" type="image/png" href="logo.jpg"/>
+    <link rel="stylesheet" href="style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+</head>
+
+<body>
+    <header>
+        <div class="pagelogo">
+            <img src="logo.jpg" alt="Logo Zkm Servis" class="logo-img">
+        </div>
+        <div class="textheader">
+            <h1>ZKM Servis Handphone</h1>
+        </div>
+        <nav class="menu-hp">
+            <a href="index.html">Beranda</a>
+            <a href="layanan.html">Layanan</a>
+            <a href="layanan.html#cek-servis">Cek Status</a>
+            <a href="news.html">Berita</a>
+            <a href="kontaksaya.html">Kontak</a>
+        </nav>
+        <nav class="menu">
+            <div class="menu-toggle" id="menuToggle">
+                ☰
+            </div>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="layanan.html">Layanan</a></li>
+                <li><a href="layanan.html#cek-servis">Cek Status</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="kontaksaya.html">Kontak</a></li>
+            </ul>
+        </nav>   
+    </header>
+
+    <main class="bodyylayanan">
+        <div class="cardlayanan" style="margin-bottom: 20px;">
+            <h2 style="font-size: 1.5rem;">Jaminan Servis Di Zkm Servis</h2>
+            <ul>
+                <li>✓ Garansi Resmi Toko up to 3 Bulan</li>
+                <li>✓ Pengecekan Unit GRATIS</li>
+                <li>✓ Suku Cadang Kualitas Terbaik</li>
+                <li>✓ Servis HP tanpa rasa khawatir! Nek ora dadi, ora usah bayar.</li>
+            </ul>
+        </div>
+
+        <div class="cardtable">
+            <h2>Estimasi Biaya Perbaikan</h2>
+            <div style="overflow-x: auto;"> <table>
+                    <thead>
+                        <tr>
+                            <th>Layanan</th>
+                            <th>Harga Mulai</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ganti LCD (Premium/OLED)</td>
+                            <td>Rp 250.000</td>
+                            <td><span style="color: #00d2ff;">Bisa Tunggu</span></td>
+                        </tr>
+                        <tr>
+                            <td>Ganti Baterai Health 100%</td>
+                            <td>Rp 150.000</td>
+                            <td><span style="color: #00d2ff;">30 Menit</span></td>
+                        </tr>
+                        <tr>
+                            <td>Konektor Charger / Mic</td>
+                            <td>Rp 100.000</td>
+                            <td>Bisa Tunggu</td>
+                        </tr>
+                        <tr>
+                            <td>Bypass / Lupa Pola / Software</td>
+                            <td>Rp 80.000</td>
+                            <td>1-2 Jam</td>
+                        </tr>
+                        <tr>
+                            <td>Mati Total / Reball IC CPU</td>
+                            <td>Rp 300.000+</td>
+                            <td>Rawat Inap</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size: 0.8rem; color: #888; margin-top: 10px; text-align: center;">
+                *Harga dapat berubah tergantung tipe HP dan tingkat kesulitan.
+            </p>
+            <div class="zkm-cta">
+                <p class="zkm-quote">"Keahlian Masa Lalu, Visi Masa Depan - Restore Your Device Today!"</p>
+                <a href="https://wa.me/+6285722755070" class="zkm-btn">Hubungi Admin Kami</a>
+            </div>
+        </div>
+
+        <section class="cek-servis" id="cek-servis">
+            <div class="container-cek">
+                <h3>Cek Status Perbaikan</h3>
+                <p>Masukkan Nomor Nota</p>
+                
+                <div class="search-box">
+                    <input type="text" id="inputNota" placeholder="Contoh: ZKM-1001">
+                    <button onclick="cariStatus()">Cek Status</button>
+                </div>
+
+                <div id="hasilStatus" class="hasil-pencarian" style="display: none;">
+                    <div class="status-card">
+                        <div class="status-header">
+                            <span id="resNama" style="font-weight: bold;">Nama Pelanggan</span>
+                            <span id="resTipe" class="badge">Tipe HP</span>
+                        </div>
+                        <hr style="border: 0.5px solid #444; margin: 15px 0;">
+                        <div class="status-body" style="text-align: left;">
+                            <p><strong>Status:</strong> <span id="resKondisi" class="status-label">Proses</span></p>
+                            
+                            <p><strong>Kerusakan:</strong> <span id="resKerusakan">-</span></p>
+                            
+                            <p><strong>Estimasi Biaya:</strong> <span id="resBiaya" style="color: #007bff; font-weight: bold;">-</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="jam-operasional" id="jam-buka">
+            <h3><i class="fas fa-clock"></i> Jam Operasional ZKM Servis</h3>
+            <div class="jadwal-grid">
+                <div class="hari-item">
+                    <span>Senin - Kamis</span>
+                    <strong>09:00 - 20:00</strong>
+                </div>
+                <div class="hari-item">
+                    <span>Jumat</span>
+                    <strong>13:00 - 20:00</strong> </div>
+                <div class="hari-item">
+                    <span>Sabtu</span>
+                    <strong>09:00 - 17:00</strong>
+                </div>
+                <div class="hari-item libur">
+                    <span>Minggu / Tgl Merah</span>
+                    <strong>Libur</strong>
+                </div>
+            </div>
+            <p class="catatan">*Istirahat: 12:00 - 13:00 </p>
+            <p class="catatan">*Sabtu Bisa Tutup Lebih Cepat Teknisi Mau Malming.</p>
+        </div>
+    </main>
+
+        <footer id="footer">
+            <div class="footer-container"> <div class="footer-box">
+                <h3>About us</h3>
+                <p>ZKM Servis Handphone adalah layanan perbaikan smartphone profesional, cepat, dan terpercaya. Melayani perbaikan berbagai jenis smartphone seperti Android dan iPhone.</p>
+                <nav class="Gambar">
+                    <a href="https://www.instagram.com/zkm_zaki"><img src="ig.png" class="imgg"></a>
+                    <a href="https://www.tiktok.com/@zkm_zaki"><img src="tiktok2.png" class="imgg"></a> 
+                    <a href="https://youtube.com/@zkm_zaki"><img src="youtube1.png" class="imgg"></a>
+                </nav>
+            </div>
+
+            <div class="footer-box">
+                <ul class="contact-list">
+                    <h3>Hubungi Kami</h3>
+                    <li>📍 Alamat: Jl. Magelang - Yogyakarta No.90, Gulon, Salam, Magelang.</li>
+                    <li>☎️ WhatsApp: 085722755070</li>
+                    <li>⏰ Jam Buka: 09.00 - 20.00</li>
+                </ul>
+            </div>
+
+            <div class="nav-footer">
+                <h3>Navigator</h3>
+                <ul class="navigator">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="layanan.html" class="active">Layanan</a></li>
+                    <li><a href="layanan.html#cek-servis">Cek Status</a></li>
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="kontaksaya.html">Kontak</a></li>
+                </ul>
+            </div>
+        </footer>
+    <script src="data.js"></script>
+</body>
+</html>
